@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Janvi ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
+
+        background: linear-gradient(45deg, #ff6a88, #ff99ac, #ffc3a0);
+        animation: bgAnim 10s infinite alternate;
+    }
+
+    @keyframes bgAnim {
+        0% { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(40deg); }
+    }
+
+    .slide {
+        display: none;
+        height: 100vh;
+        width: 100vw;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-size: 2em;
+        padding: 20px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: red;
+    }
+
+    .active {
+        display: flex;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        color: red;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: red;
+        color: white;
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.7);
+        animation: floatUp 6s linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="slide active">
+    <h1>Hi Janvi ❤️</h1>
+    <p>I made something special just for you...</p>
+    <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide">
+    <h1>You are Amazing 💫</h1>
+    <p>Your smile makes my day brighter,<br>and your presence makes everything better.</p>
+    <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide">
+    <h1>I Like You ❤️</h1>
+    <p>Every moment with you feels special,<br>and I can’t stop thinking about you.</p>
+    <button onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<div class="slide">
+    <h1>Janvi 💖</h1>
+    <p>
+        I don’t know the perfect words,<br>
+        but I know this is true...<br><br>
+        I really like you.<br><br>
+        Will you be mine? ❤️
+    </p>
+    <button onclick="restart()">Start Again 🔁</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    window.nextSlide = function () {
+        slides[currentSlide].classList.remove("active");
+        currentSlide++;
+
+        if (currentSlide >= slides.length) {
+            currentSlide = slides.length - 1;
+        }
+
+        slides[currentSlide].classList.add("active");
+    };
+
+    window.restart = function () {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = 0;
+        slides[currentSlide].classList.add("active");
+    };
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }, 300);
+});
+</script>
+
+</body>
+</html>
